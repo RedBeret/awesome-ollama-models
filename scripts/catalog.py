@@ -220,7 +220,7 @@ def render_catalog(data):
            "|---|---:|---:|---:|---|"]
     for m in sorted(data["models"], key=lambda m: m["id"]):
         p = m["pricing"]
-        if p is None: continue
+        if p is None or m["status"] not in {"active", "retiring"}: continue
         prices = ["—" if p[k] is None else f"${p[k]:g}" for k in (
             "usd_per_million_input", "usd_per_million_cached_input", "usd_per_million_output")]
         out.append("| " + " | ".join([code(m["cloud_api_tag"]), *prices, f"[Official](<{p['source']}>)"]) + " |")

@@ -11,9 +11,19 @@ The catalog records observations, not service guarantees. For cloud entries, `ac
 
 The drift comparison includes active/retiring cloud IDs. A removed ID is **not automatically retired**: it may be renamed, aliased, temporarily unavailable or affected by service behavior. Empty, malformed or failed API responses are monitoring errors, never evidence that all models disappeared.
 
-The old README listed retirement dates in June/July 2026. The current [cloud docs](https://docs.ollama.com/cloud#retirements) direct users to [usage settings](https://ollama.com/settings/usage) for notices about recently used models. This audit could not independently reconfirm the old dates from the current public docs. They are preserved in Git history at `ae051d2`, and are not presented here as newly verified facts.
+## Published retirement notices
 
-Historical cloud names no longer in the October 14 public listing include `qwen3.5`, `deepseek-v4-flash`, `glm-5.1`, `kimi-k2.5`, and `minimax-m2.5`. This is an identifier observation only. Qwen 3.5's local `9b` tag is independently verified and remains in the catalog. Do not infer local removal from cloud retirement.
+Ollama's [cloud model lifecycle](https://docs.ollama.com/cloud/model-lifecycle) publishes past and upcoming retirements and gives alternatives for some models. On December 1, 2026, Ollama listed no upcoming retirements. The notices confirm these cloud retirements for models previously covered by this guide.
+
+| Retirement date | Cloud ID | Alternative in Ollama's notice |
+|---|---|---|
+| 2026-09-25 | `qwen3.5:397b` | `glm-5.3` |
+| 2026-09-25 | `glm-5.1` | `glm-5.2` |
+| 2026-09-25 | `deepseek-v4-flash:0731` | `deepseek-v4.1-flash` |
+| 2026-07-31 | `minimax-m2.5` | `minimax-m2.7` |
+| 2026-07-31 | `kimi-k2.5` | `kimi-k2.6` |
+
+Check alternatives against the [current public listing](https://ollama.com/api/tags) before migrating. On December 1, `minimax-m2.7` was absent even though Ollama named it as a replacement in July. The same comparison found `mistral-large-3:675b` and `nemotron-3-nano:30b` absent. The public lifecycle page listed no retirement notice for any of those three exact IDs. Cloud retirement affects the named cloud service. Qwen 3.5's independently verified local `qwen3.5:9b` tag remains in the catalog.
 
 ## Migration checklist
 

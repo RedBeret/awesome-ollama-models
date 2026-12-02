@@ -1,5 +1,5 @@
 import copy
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from email.utils import format_datetime
 import http.client
 import io
@@ -19,10 +19,12 @@ class CatalogTests(unittest.TestCase):
     def setUp(self):
         self.data = c.load_catalog(ROOT / "data/models.json")
 
+        self.snapshot_tags = c.parse_live(json.loads((ROOT / "tests/fixtures/cloud-tags.json").read_text()))
+
     def test_valid_catalog_and_captured_live_fixture(self):
-        live = c.parse_live(json.loads((ROOT / "tests/fixtures/cloud-tags.json").read_text()))
+        live = self.snapshot_tags
         self.assertEqual(c.compare(self.data, live), {"added": [], "removed": []})
-        self.assertEqual(len(self.data["models"]), 20)
+        self.assertTrue(any(m["local_tag"] and not m["cloud_api_tag"] for m in self.data["models"]))
 
     def test_missing_unknown_and_wrong_fields(self):
         for change in (lambda m: m.pop("sources"), lambda m: m.update(extra="typo"),
@@ -51,7 +53,7 @@ class CatalogTests(unittest.TestCase):
 
     def test_invalid_dates_and_status(self):
         for field, value in (("verified_on", "2026-02-30"), ("verified_on", "20261014"),
-                             ("verified_on", "2026-10-15"), ("status", "deprecated-ish")):
+                             ("verified_on", (date.fromisoformat(self.data["verified_on"]) + timedelta(days=1)).isoformat()), ("status", "deprecated-ish")):
             with self.subTest(field=field, value=value):
                 data = copy.deepcopy(self.data); data["models"][0][field] = value
                 with self.assertRaises(c.CatalogError): c.validate_catalog(data)
@@ -88,6 +90,15 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(c.render_catalog(self.data), c.render_catalog(reversed_data))
         self.assertEqual(c.render_table(self.data), c.render_table(reversed_data))
         self.assertNotIn("datetime", c.render_catalog(self.data))
+
+    def test_unlisted_model_is_excluded_from_current_prices(self):
+        data = copy.deepcopy(self.data)
+        model = next(m for m in data["models"] if m["status"] == "active" and m["pricing"])
+        model["status"] = "unknown"
+        catalog = c.render_catalog(data)
+        prices = catalog.split("## Published cloud prices")[1].split("## Evidence and lifecycle")[0]
+        self.assertNotIn(c.code(model["id"]), prices)
+        self.assertIn(c.md(model["display_name"]), catalog.split("## Evidence and lifecycle")[1])
 
     def test_markdown_escaping(self):
         rendered = c.md("a|b\n<script> [x](bad) `code` *bold* " + chr(92))
@@ -132,7 +143,7 @@ class CatalogTests(unittest.TestCase):
         live = c.parse_live({"models": [{"name": "new-model"}]})
         changes = c.compare(self.data, live)
         self.assertEqual(changes["added"], ["new-model"])
-        self.assertEqual(len(changes["removed"]), 18)
+        self.assertEqual(changes["removed"], sorted(self.snapshot_tags))
         report = c.drift_report(changes)
         self.assertIn("not proof of deprecation", report)
         self.assertEqual(c.drift_report(changes), report)
@@ -145,11 +156,11 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(c.compare(data, expected), {"added": [], "removed": []})
 
     def test_added_only(self):
-        live = {m["cloud_api_tag"] for m in self.data["models"] if m["cloud_api_tag"]}
+        live = self.snapshot_tags
         self.assertEqual(c.compare(self.data, live | {"new-model"}), {"added": ["new-model"], "removed": []})
 
     def test_removed_only(self):
-        live = {m["cloud_api_tag"] for m in self.data["models"] if m["cloud_api_tag"]}
+        live = self.snapshot_tags
         removed = sorted(live)[0]
         self.assertEqual(c.compare(self.data, live - {removed}), {"added": [], "removed": [removed]})
 
