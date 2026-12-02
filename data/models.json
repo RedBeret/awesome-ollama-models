@@ -1,7 +1,76 @@
 {
   "schema_version": 1,
-  "verified_on": "2026-10-14",
+  "verified_on": "2026-12-01",
   "models": [
+    {
+      "id": "beam",
+      "display_name": "Beam",
+      "provider": "Reflection",
+      "family": "beam",
+      "cloud_api_tag": "beam",
+      "cli_cloud_tag": "beam:cloud",
+      "local_tag": null,
+      "context_window": "1M",
+      "modalities": [
+        "text"
+      ],
+      "tools": true,
+      "thinking": true,
+      "status": "active",
+      "sources": [
+        "https://ollama.com/library/beam",
+        "https://ollama.com/api/tags"
+      ],
+      "verified_on": "2026-12-01",
+      "use_cases": [
+        "coding",
+        "tool use"
+      ],
+      "notes": null,
+      "pricing": {
+        "usd_per_million_input": 0.125,
+        "usd_per_million_cached_input": 0.015,
+        "usd_per_million_output": 0.4,
+        "source": "https://ollama.com/pricing",
+        "verified_on": "2026-12-01",
+        "notes": null
+      }
+    },
+    {
+      "id": "clef:27b",
+      "display_name": "Clef 27B",
+      "provider": "Cloudflare",
+      "family": "clef",
+      "cloud_api_tag": "clef:27b",
+      "cli_cloud_tag": "clef:27b-cloud",
+      "local_tag": "clef:27b",
+      "context_window": "64K",
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "tools": false,
+      "thinking": false,
+      "status": "active",
+      "sources": [
+        "https://ollama.com/library/clef",
+        "https://ollama.com/api/tags"
+      ],
+      "verified_on": "2026-12-01",
+      "use_cases": [
+        "classification",
+        "scoring typed decisions"
+      ],
+      "notes": "Use /v1/systemone for decision requests. The local 27B tag lists 256K context.",
+      "pricing": {
+        "usd_per_million_input": 0.24,
+        "usd_per_million_cached_input": null,
+        "usd_per_million_output": null,
+        "source": "https://ollama.com/pricing",
+        "verified_on": "2026-12-01",
+        "notes": null
+      }
+    },
     {
       "id": "deepseek-v4-pro:0813",
       "display_name": "DeepSeek V4 Pro 0813",
@@ -21,7 +90,7 @@
         "https://ollama.com/library/deepseek-v4-pro",
         "https://ollama.com/api/tags"
       ],
-      "verified_on": "2026-10-14",
+      "verified_on": "2026-12-01",
       "use_cases": [
         "reasoning",
         "tool use"
@@ -31,8 +100,8 @@
         "usd_per_million_input": 1.32,
         "usd_per_million_cached_input": 0.044,
         "usd_per_million_output": 3.96,
-        "source": "https://ollama.com/library/deepseek-v4-pro",
-        "verified_on": "2026-10-14",
+        "source": "https://ollama.com/pricing",
+        "verified_on": "2026-12-01",
         "notes": "Peak rates shown. Published off-peak input/cached/output rates: $0.66/$0.022/$1.98 per million tokens; see the official pricing page for timing."
       }
     },
@@ -56,7 +125,7 @@
         "https://ollama.com/library/deepseek-v4.1-flash",
         "https://ollama.com/api/tags"
       ],
-      "verified_on": "2026-10-14",
+      "verified_on": "2026-12-01",
       "use_cases": [
         "search",
         "multimodal understanding",
@@ -67,9 +136,44 @@
         "usd_per_million_input": 0.3,
         "usd_per_million_cached_input": 0.006,
         "usd_per_million_output": 1.2,
-        "source": "https://ollama.com/library/deepseek-v4.1-flash",
-        "verified_on": "2026-10-14",
+        "source": "https://ollama.com/pricing",
+        "verified_on": "2026-12-01",
         "notes": "Peak rates shown. Published off-peak input/cached/output rates: $0.15/$0.003/$0.60 per million tokens; see the official pricing page for timing."
+      }
+    },
+    {
+      "id": "deepseek-v4.1-flash:1017",
+      "display_name": "DeepSeek V4.1 Flash 1017",
+      "provider": "DeepSeek",
+      "family": "deepseek-v4.1-flash",
+      "cloud_api_tag": "deepseek-v4.1-flash:1017",
+      "cli_cloud_tag": "deepseek-v4.1-flash:1017-cloud",
+      "local_tag": null,
+      "context_window": "1M",
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "tools": true,
+      "thinking": true,
+      "status": "active",
+      "sources": [
+        "https://ollama.com/library/deepseek-v4.1-flash",
+        "https://ollama.com/api/tags"
+      ],
+      "verified_on": "2026-12-01",
+      "use_cases": [
+        "search",
+        "image understanding"
+      ],
+      "notes": null,
+      "pricing": {
+        "usd_per_million_input": 0.3,
+        "usd_per_million_cached_input": 0.006,
+        "usd_per_million_output": 1.2,
+        "source": "https://ollama.com/pricing",
+        "verified_on": "2026-12-01",
+        "notes": "Peak rates shown. Off-peak input, cached input and output cost $0.15, $0.003 and $0.60 per million tokens."
       }
     },
     {
@@ -92,7 +196,7 @@
         "https://ollama.com/library/gemma4",
         "https://ollama.com/api/tags"
       ],
-      "verified_on": "2026-10-14",
+      "verified_on": "2026-12-01",
       "use_cases": [
         "image understanding",
         "coding",
@@ -104,7 +208,7 @@
         "usd_per_million_cached_input": 0.05,
         "usd_per_million_output": 0.4,
         "source": "https://ollama.com/pricing",
-        "verified_on": "2026-10-14",
+        "verified_on": "2026-12-01",
         "notes": null
       }
     },
@@ -155,7 +259,7 @@
         "https://ollama.com/library/glm-5.2",
         "https://ollama.com/api/tags"
       ],
-      "verified_on": "2026-10-14",
+      "verified_on": "2026-12-01",
       "use_cases": [
         "long-horizon engineering",
         "coding",
@@ -166,8 +270,8 @@
         "usd_per_million_input": 1.4,
         "usd_per_million_cached_input": 0.26,
         "usd_per_million_output": 4.4,
-        "source": "https://ollama.com/library/glm-5.2",
-        "verified_on": "2026-10-14",
+        "source": "https://ollama.com/pricing",
+        "verified_on": "2026-12-01",
         "notes": null
       }
     },
@@ -190,7 +294,7 @@
         "https://ollama.com/library/glm-5.3",
         "https://ollama.com/api/tags"
       ],
-      "verified_on": "2026-10-14",
+      "verified_on": "2026-12-01",
       "use_cases": [
         "coding",
         "long-horizon agents",
@@ -201,8 +305,8 @@
         "usd_per_million_input": 1.4,
         "usd_per_million_cached_input": 0.26,
         "usd_per_million_output": 4.4,
-        "source": "https://ollama.com/library/glm-5.3",
-        "verified_on": "2026-10-14",
+        "source": "https://ollama.com/pricing",
+        "verified_on": "2026-12-01",
         "notes": null
       }
     },
@@ -226,7 +330,7 @@
         "https://ollama.com/library/glm-5.3-flash",
         "https://ollama.com/api/tags"
       ],
-      "verified_on": "2026-10-14",
+      "verified_on": "2026-12-01",
       "use_cases": [
         "coding",
         "agents",
@@ -237,8 +341,8 @@
         "usd_per_million_input": 0.15,
         "usd_per_million_cached_input": 0.03,
         "usd_per_million_output": 0.5,
-        "source": "https://ollama.com/library/glm-5.3-flash",
-        "verified_on": "2026-10-14",
+        "source": "https://ollama.com/pricing",
+        "verified_on": "2026-12-01",
         "notes": null
       }
     },
@@ -261,7 +365,7 @@
         "https://ollama.com/library/gpt-oss",
         "https://ollama.com/api/tags"
       ],
-      "verified_on": "2026-10-14",
+      "verified_on": "2026-12-01",
       "use_cases": [
         "reasoning",
         "tool use",
@@ -273,7 +377,7 @@
         "usd_per_million_cached_input": 0.014,
         "usd_per_million_output": 0.6,
         "source": "https://ollama.com/pricing",
-        "verified_on": "2026-10-14",
+        "verified_on": "2026-12-01",
         "notes": null
       }
     },
@@ -296,7 +400,7 @@
         "https://ollama.com/library/gpt-oss",
         "https://ollama.com/api/tags"
       ],
-      "verified_on": "2026-10-14",
+      "verified_on": "2026-12-01",
       "use_cases": [
         "reasoning",
         "tool use",
@@ -308,7 +412,77 @@
         "usd_per_million_cached_input": 0.035,
         "usd_per_million_output": 0.3,
         "source": "https://ollama.com/pricing",
-        "verified_on": "2026-10-14",
+        "verified_on": "2026-12-01",
+        "notes": null
+      }
+    },
+    {
+      "id": "hy4",
+      "display_name": "Hy4",
+      "provider": "Tencent",
+      "family": "hy4",
+      "cloud_api_tag": "hy4",
+      "cli_cloud_tag": "hy4:cloud",
+      "local_tag": null,
+      "context_window": "1M",
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "tools": true,
+      "thinking": true,
+      "status": "active",
+      "sources": [
+        "https://ollama.com/library/hy4",
+        "https://ollama.com/api/tags"
+      ],
+      "verified_on": "2026-12-01",
+      "use_cases": [
+        "coding",
+        "scientific research"
+      ],
+      "notes": null,
+      "pricing": {
+        "usd_per_million_input": 0.834,
+        "usd_per_million_cached_input": 0.042,
+        "usd_per_million_output": 2.501,
+        "source": "https://ollama.com/pricing",
+        "verified_on": "2026-12-01",
+        "notes": null
+      }
+    },
+    {
+      "id": "inkling-2-small",
+      "display_name": "Inkling 2 Small",
+      "provider": "Thinking Machines Lab",
+      "family": "inkling-2-small",
+      "cloud_api_tag": "inkling-2-small",
+      "cli_cloud_tag": "inkling-2-small:cloud",
+      "local_tag": null,
+      "context_window": "1M",
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "tools": true,
+      "thinking": true,
+      "status": "active",
+      "sources": [
+        "https://ollama.com/library/inkling-2-small",
+        "https://ollama.com/api/tags"
+      ],
+      "verified_on": "2026-12-01",
+      "use_cases": [
+        "coding",
+        "knowledge work"
+      ],
+      "notes": null,
+      "pricing": {
+        "usd_per_million_input": 0.3,
+        "usd_per_million_cached_input": 0.03,
+        "usd_per_million_output": 1,
+        "source": "https://ollama.com/pricing",
+        "verified_on": "2026-12-01",
         "notes": null
       }
     },
@@ -332,7 +506,7 @@
         "https://ollama.com/library/kimi-k2.6",
         "https://ollama.com/api/tags"
       ],
-      "verified_on": "2026-10-14",
+      "verified_on": "2026-12-01",
       "use_cases": [
         "coding",
         "design",
@@ -343,8 +517,8 @@
         "usd_per_million_input": 0.95,
         "usd_per_million_cached_input": 0.16,
         "usd_per_million_output": 4,
-        "source": "https://ollama.com/library/kimi-k2.6",
-        "verified_on": "2026-10-14",
+        "source": "https://ollama.com/pricing",
+        "verified_on": "2026-12-01",
         "notes": null
       }
     },
@@ -368,7 +542,7 @@
         "https://ollama.com/library/kimi-k2.7-code",
         "https://ollama.com/api/tags"
       ],
-      "verified_on": "2026-10-14",
+      "verified_on": "2026-12-01",
       "use_cases": [
         "coding",
         "long-horizon agents"
@@ -378,8 +552,8 @@
         "usd_per_million_input": 0.95,
         "usd_per_million_cached_input": 0.19,
         "usd_per_million_output": 4,
-        "source": "https://ollama.com/library/kimi-k2.7-code",
-        "verified_on": "2026-10-14",
+        "source": "https://ollama.com/pricing",
+        "verified_on": "2026-12-01",
         "notes": null
       }
     },
@@ -403,7 +577,7 @@
         "https://ollama.com/library/kimi-k3",
         "https://ollama.com/api/tags"
       ],
-      "verified_on": "2026-10-14",
+      "verified_on": "2026-12-01",
       "use_cases": [
         "coding",
         "knowledge work",
@@ -414,8 +588,113 @@
         "usd_per_million_input": 3,
         "usd_per_million_cached_input": 0.3,
         "usd_per_million_output": 15,
-        "source": "https://ollama.com/library/kimi-k3",
-        "verified_on": "2026-10-14",
+        "source": "https://ollama.com/pricing",
+        "verified_on": "2026-12-01",
+        "notes": null
+      }
+    },
+    {
+      "id": "kimi-k3.1-pro",
+      "display_name": "Kimi K3.1 Pro",
+      "provider": "Moonshot AI",
+      "family": "kimi-k3.1-pro",
+      "cloud_api_tag": "kimi-k3.1-pro",
+      "cli_cloud_tag": "kimi-k3.1-pro:cloud",
+      "local_tag": null,
+      "context_window": "1M",
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "tools": true,
+      "thinking": true,
+      "status": "active",
+      "sources": [
+        "https://ollama.com/library/kimi-k3.1-pro",
+        "https://ollama.com/api/tags"
+      ],
+      "verified_on": "2026-12-01",
+      "use_cases": [
+        "coding",
+        "multimodal research"
+      ],
+      "notes": null,
+      "pricing": {
+        "usd_per_million_input": 2,
+        "usd_per_million_cached_input": 0.2,
+        "usd_per_million_output": 10,
+        "source": "https://ollama.com/pricing",
+        "verified_on": "2026-12-01",
+        "notes": null
+      }
+    },
+    {
+      "id": "mimo-v2.6-flash",
+      "display_name": "MiMo V2.6 Flash",
+      "provider": "Xiaomi",
+      "family": "mimo-v2.6-flash",
+      "cloud_api_tag": "mimo-v2.6-flash",
+      "cli_cloud_tag": "mimo-v2.6-flash:cloud",
+      "local_tag": null,
+      "context_window": "1M",
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "tools": true,
+      "thinking": true,
+      "status": "active",
+      "sources": [
+        "https://ollama.com/library/mimo-v2.6-flash",
+        "https://ollama.com/api/tags"
+      ],
+      "verified_on": "2026-12-01",
+      "use_cases": [
+        "repository analysis",
+        "tool use"
+      ],
+      "notes": null,
+      "pricing": {
+        "usd_per_million_input": 0.14,
+        "usd_per_million_cached_input": 0.0028,
+        "usd_per_million_output": 0.28,
+        "source": "https://ollama.com/pricing",
+        "verified_on": "2026-12-01",
+        "notes": null
+      }
+    },
+    {
+      "id": "mimo-v2.6-pro",
+      "display_name": "MiMo V2.6 Pro",
+      "provider": "Xiaomi",
+      "family": "mimo-v2.6-pro",
+      "cloud_api_tag": "mimo-v2.6-pro",
+      "cli_cloud_tag": "mimo-v2.6-pro:cloud",
+      "local_tag": null,
+      "context_window": "1M",
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "tools": true,
+      "thinking": true,
+      "status": "active",
+      "sources": [
+        "https://ollama.com/library/mimo-v2.6-pro",
+        "https://ollama.com/api/tags"
+      ],
+      "verified_on": "2026-12-01",
+      "use_cases": [
+        "repository analysis",
+        "tool use"
+      ],
+      "notes": null,
+      "pricing": {
+        "usd_per_million_input": 0.435,
+        "usd_per_million_cached_input": 0.0036,
+        "usd_per_million_output": 0.87,
+        "source": "https://ollama.com/pricing",
+        "verified_on": "2026-12-01",
         "notes": null
       }
     },
@@ -433,10 +712,11 @@
       ],
       "tools": true,
       "thinking": true,
-      "status": "active",
+      "status": "unknown",
       "sources": [
         "https://ollama.com/library/minimax-m2.7",
-        "https://ollama.com/api/tags"
+        "https://ollama.com/api/tags",
+        "https://docs.ollama.com/cloud/model-lifecycle"
       ],
       "verified_on": "2026-10-14",
       "use_cases": [
@@ -444,7 +724,7 @@
         "agents",
         "productivity"
       ],
-      "notes": "Tag page: 200K; search card: 192K. Verify the effective service limit before relying on the full context.",
+      "notes": "Last observed in the October 14 snapshot. The December 1 public listing omitted this ID. The official lifecycle page gives no retirement date for this identifier.",
       "pricing": {
         "usd_per_million_input": 0.3,
         "usd_per_million_cached_input": 0.06,
@@ -474,7 +754,7 @@
         "https://ollama.com/library/minimax-m3",
         "https://ollama.com/api/tags"
       ],
-      "verified_on": "2026-10-14",
+      "verified_on": "2026-12-01",
       "use_cases": [
         "coding",
         "agents",
@@ -485,8 +765,43 @@
         "usd_per_million_input": 0.6,
         "usd_per_million_cached_input": 0.12,
         "usd_per_million_output": 2.4,
-        "source": "https://ollama.com/library/minimax-m3",
-        "verified_on": "2026-10-14",
+        "source": "https://ollama.com/pricing",
+        "verified_on": "2026-12-01",
+        "notes": null
+      }
+    },
+    {
+      "id": "minimax-m3.1-flash",
+      "display_name": "MiniMax M3.1 Flash",
+      "provider": "MiniMax",
+      "family": "minimax-m3.1-flash",
+      "cloud_api_tag": "minimax-m3.1-flash",
+      "cli_cloud_tag": "minimax-m3.1-flash:cloud",
+      "local_tag": null,
+      "context_window": "976K",
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "tools": true,
+      "thinking": true,
+      "status": "active",
+      "sources": [
+        "https://ollama.com/library/minimax-m3.1-flash",
+        "https://ollama.com/api/tags"
+      ],
+      "verified_on": "2026-12-01",
+      "use_cases": [
+        "coding",
+        "tool use"
+      ],
+      "notes": null,
+      "pricing": {
+        "usd_per_million_input": 0.15,
+        "usd_per_million_cached_input": 0.015,
+        "usd_per_million_output": 0.6,
+        "source": "https://ollama.com/pricing",
+        "verified_on": "2026-12-01",
         "notes": null
       }
     },
@@ -505,17 +820,18 @@
       ],
       "tools": true,
       "thinking": false,
-      "status": "active",
+      "status": "unknown",
       "sources": [
         "https://ollama.com/library/mistral-large-3",
-        "https://ollama.com/api/tags"
+        "https://ollama.com/api/tags",
+        "https://docs.ollama.com/cloud/model-lifecycle"
       ],
       "verified_on": "2026-10-14",
       "use_cases": [
         "multimodal understanding",
         "production applications"
       ],
-      "notes": "A downloadable Ollama local tag was not verified in this audit; open weights alone do not establish local Ollama availability.",
+      "notes": "Last observed in the October 14 snapshot. The December 1 public listing omitted this ID. The official lifecycle page gives no retirement date for this identifier.",
       "pricing": {
         "usd_per_million_input": 0.5,
         "usd_per_million_cached_input": null,
@@ -545,7 +861,7 @@
         "https://ollama.com/library/mistral-large-4",
         "https://ollama.com/api/tags"
       ],
-      "verified_on": "2026-10-14",
+      "verified_on": "2026-12-01",
       "use_cases": [
         "coding",
         "agents",
@@ -553,11 +869,46 @@
       ],
       "notes": null,
       "pricing": {
-        "usd_per_million_input": 0.68,
+        "usd_per_million_input": 0.7,
         "usd_per_million_cached_input": 0.07,
-        "usd_per_million_output": 2.09,
-        "source": "https://ollama.com/library/mistral-large-4",
-        "verified_on": "2026-10-14",
+        "usd_per_million_output": 2.1,
+        "source": "https://ollama.com/pricing",
+        "verified_on": "2026-12-01",
+        "notes": null
+      }
+    },
+    {
+      "id": "muse-spark-open",
+      "display_name": "Muse Spark Open",
+      "provider": "Meta",
+      "family": "muse-spark-open",
+      "cloud_api_tag": "muse-spark-open",
+      "cli_cloud_tag": "muse-spark-open:cloud",
+      "local_tag": null,
+      "context_window": "1M",
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "tools": true,
+      "thinking": true,
+      "status": "active",
+      "sources": [
+        "https://ollama.com/library/muse-spark-open",
+        "https://ollama.com/api/tags"
+      ],
+      "verified_on": "2026-12-01",
+      "use_cases": [
+        "coding",
+        "multi-step reasoning"
+      ],
+      "notes": null,
+      "pricing": {
+        "usd_per_million_input": 1.25,
+        "usd_per_million_cached_input": 0.15,
+        "usd_per_million_output": 4.25,
+        "source": "https://ollama.com/pricing",
+        "verified_on": "2026-12-01",
         "notes": null
       }
     },
@@ -566,8 +917,8 @@
       "display_name": "Nemotron 3 Nano 30B",
       "provider": "NVIDIA",
       "family": "nemotron-3-nano",
-      "cloud_api_tag": "nemotron-3-nano:30b",
-      "cli_cloud_tag": "nemotron-3-nano:30b-cloud",
+      "cloud_api_tag": null,
+      "cli_cloud_tag": null,
       "local_tag": "nemotron-3-nano:30b",
       "context_window": "1M",
       "modalities": [
@@ -580,20 +931,13 @@
         "https://ollama.com/library/nemotron-3-nano",
         "https://ollama.com/api/tags"
       ],
-      "verified_on": "2026-10-14",
+      "verified_on": "2026-12-01",
       "use_cases": [
         "agents",
         "reasoning"
       ],
-      "notes": "The 30B cloud tag page shows 1M; the family search card shows 256K and also describes a 4B variant. Do not transfer one variant's context limit to another.",
-      "pricing": {
-        "usd_per_million_input": 0.06,
-        "usd_per_million_cached_input": null,
-        "usd_per_million_output": 0.24,
-        "source": "https://ollama.com/pricing",
-        "verified_on": "2026-10-14",
-        "notes": null
-      }
+      "notes": "The published local 30B tag remains available with 1M context. The December 1 public cloud listing omitted the previously observed direct ID.",
+      "pricing": null
     },
     {
       "id": "nemotron-3-super",
@@ -614,7 +958,7 @@
         "https://ollama.com/library/nemotron-3-super",
         "https://ollama.com/api/tags"
       ],
-      "verified_on": "2026-10-14",
+      "verified_on": "2026-12-01",
       "use_cases": [
         "agents",
         "reasoning"
@@ -625,7 +969,7 @@
         "usd_per_million_cached_input": 0.015,
         "usd_per_million_output": 0.6,
         "source": "https://ollama.com/pricing",
-        "verified_on": "2026-10-14",
+        "verified_on": "2026-12-01",
         "notes": null
       }
     },
@@ -648,7 +992,7 @@
         "https://ollama.com/library/nemotron-3-ultra",
         "https://ollama.com/api/tags"
       ],
-      "verified_on": "2026-10-14",
+      "verified_on": "2026-12-01",
       "use_cases": [
         "long-running agents",
         "tool use",
@@ -659,8 +1003,8 @@
         "usd_per_million_input": 0.1,
         "usd_per_million_cached_input": 0.1,
         "usd_per_million_output": 3,
-        "source": "https://ollama.com/library/nemotron-3-ultra",
-        "verified_on": "2026-10-14",
+        "source": "https://ollama.com/pricing",
+        "verified_on": "2026-12-01",
         "notes": null
       }
     },

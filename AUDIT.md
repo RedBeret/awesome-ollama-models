@@ -1,8 +1,15 @@
 # Repository and source audit
 
-Reference date: **October 14, 2026** (America/Los_Angeles). Research used live official sources, not the unavailable earlier ZIP.
+The original audit records sources observed on **October 14, 2026** (America/Los_Angeles). The December 1 follow-up below records changes since that snapshot.
 
-## Repository baseline
+## December 1, 2026 follow-up
+
+- The public API returned **25 cloud IDs**, up from 18 in October. The ten additions were `beam`, `clef:27b`, `deepseek-v4.1-flash:1017`, `hy4`, `inkling-2-small`, `kimi-k3.1-pro`, `mimo-v2.6-flash`, `mimo-v2.6-pro`, `minimax-m3.1-flash`, and `muse-spark-open`. Three October IDs were absent: `minimax-m2.7`, `mistral-large-3:675b`, and `nemotron-3-nano:30b`. The public lifecycle page had no matching retirement notices for those three IDs. [Public API listing](https://ollama.com/api/tags) · [Cloud model lifecycle](https://docs.ollama.com/cloud/model-lifecycle)
+- The public lifecycle page now documents the July 31 retirements of `minimax-m2.5` and `kimi-k2.5` and the September 25 retirements of `qwen3.5:397b`, `glm-5.1`, and `deepseek-v4-flash:0731`. It listed no upcoming retirements on December 1. See the [migration guide](docs/LIFECYCLE.md) for exact IDs and Ollama's alternatives. [Cloud model lifecycle](https://docs.ollama.com/cloud/model-lifecycle)
+- The public pricing page now lists Pay as you go at $0 subscription with token charges for cloud requests and three concurrent requests. Mistral Large 4's rates also changed to $0.70 input, $0.07 cached input, and $2.10 output per million tokens. The model page and the pricing table agree. [Ollama pricing](https://ollama.com/pricing) · [Mistral Large 4](https://ollama.com/library/mistral-large-4)
+- Clef's exact cloud tag lists 64K context. The separately listed local `clef:27b` tag lists 256K. Ollama's Hy4 and MiMo V2.6 family descriptions mention broader input capabilities, while their exact Ollama cloud tags list text and images. [Clef tags](https://ollama.com/library/clef) · [Hy4](https://ollama.com/library/hy4) · [MiMo V2.6 Flash](https://ollama.com/library/mimo-v2.6-flash) · [MiMo V2.6 Pro](https://ollama.com/library/mimo-v2.6-pro)
+
+## October repository baseline
 
 - Repository: [RedBeret/awesome-ollama-models](https://github.com/RedBeret/awesome-ollama-models); public; MIT.
 - Default branch: `init-project`, commit `ae051d28851e31cff88f31f698d2241a341e1aca`.
@@ -10,23 +17,23 @@ Reference date: **October 14, 2026** (America/Los_Angeles). Research used live o
 - Other branches were `main` and `whitesource/configure`. At the audit baseline, [PR #10](https://github.com/RedBeret/awesome-ollama-models/pull/10), “Update retired models and attributes,” was open and overlapped the README. Its commit is now incorporated into the modernization's merge history, with the README overlap reconciled as described below.
 - Preserved MIT and `.whitesource` byte-for-byte. Preserved integration references, local/cloud examples, routing project and reliability guidance, with corrected tags and statements.
 
-## Corrections
+## October corrections
 
-| Previous README claim | Current evidence and treatment |
+| Previous README claim | October evidence and treatment |
 |---|---|
-| GPU-time allowances, five-hour sessions, weekly resets, 50×/5× plan multipliers | [Pricing](https://ollama.com/pricing) now advertises token-priced credits; README documents current plans and the transition caveat for existing subscribers |
+| GPU-time allowances, five-hour sessions, weekly resets, 50×/5× plan multipliers | The October pricing page advertised token-priced credits. The October README documented those plans and the transition terms for existing subscribers. |
 | Low-usage models as Free starting points | Starter access is a smaller set; purchased credits unlock all models. Usage bands are not entitlements |
 | Older cloud tags in the current guide | [Public API](https://ollama.com/api/tags) returned 18 IDs; rebuilt cloud entries around that exact set and verified CLI tags independently |
-| June/July retirement dates presented as current public facts | Current [cloud docs](https://docs.ollama.com/cloud#retirements) direct users to account usage notices; retained history, removed unconfirmed dated assertions from current recommendations |
+| June/July retirement dates presented as current public facts | The October cloud docs pointed readers to account usage notices. The October audit preserved the unconfirmed dates in Git history. The December follow-up links the public notices now available. |
 | Reasoning, vision and tools inferred across a family | Cloud capabilities verified against each API entry and model page; local tags verified separately; Gemma cloud 31B is not labeled audio-capable |
 | Cloud/local API naming treated as interchangeable | Separate direct and CLI fields; DeepSeek V4 Pro public ID is `deepseek-v4-pro:0813` |
 | No generated source, validation or monitoring | Added strict JSON validation, deterministic generation, offline regression tests and bounded public polling |
 
-The live cloud set contains newer DeepSeek V4.1 Flash, GLM 5.3/5.3 Flash, Kimi K3 and Mistral Large 4 entries. Older research candidates absent from the live listing were not promoted to active cloud entries. The local Qwen 3.5 9B tag remains separately sourced. There are **20 curated entries: 18 cloud IDs plus two local-only examples**; local variants attached to a cloud entry do not add another row.
+The October cloud set included DeepSeek V4.1 Flash, GLM 5.3/5.3 Flash, Kimi K3 and Mistral Large 4. The October catalog had **20 curated entries** covering 18 cloud IDs and two local-only examples. Local variants attached to a cloud entry shared its row. The local Qwen 3.5 9B tag was sourced separately.
 
 ## Source disagreements
 
-We use the specific tag's published context label and retain conflicts in catalog notes. Labels such as K/M are not converted into exact counts. No effective inference limit was measured.
+The October audit used each specific tag's published context label and kept source conflicts in the catalog notes. Labels such as K/M were recorded as published. The audit did not measure effective inference limits.
 
 | Model | Tag page | Search/family presentation | Catalog treatment |
 |---|---|---|---|
@@ -36,7 +43,7 @@ We use the specific tag's published context label and retain conflicts in catalo
 | [Nemotron 3 Nano 30B](https://ollama.com/library/nemotron-3-nano) | Cloud 30B: 1M | Search card: 256K and a 4B variant | 1M on the exact 30B tag; no cross-variant inference |
 | [DeepSeek V4 Pro](https://ollama.com/library/deepseek-v4-pro) | Dated and undated CLI aliases; undated example | API listing: dated `:0813` | Store the observed direct ID and verified dated CLI tag |
 
-Search source: [official cloud filter](https://ollama.com/search?c=cloud). It lists families (17), while the API lists variants (18), including two GPT-OSS sizes. These counts are different units.
+In October, the [official cloud filter](https://ollama.com/search?c=cloud) listed 17 families. The API listed 18 variants, including two GPT-OSS sizes.
 
 ## Research sources and method
 
@@ -52,4 +59,4 @@ No paid inference, model download, hardware benchmarking or account-specific ent
 
 ## PR integration
 
-PR #10's commit `f6835c2` corrects Gemma's relative usage band, adds Kimi K3, removes older MiniMax/Kimi cloud recommendations, and records proposed July 31 retirement dates. The modernization already captures Kimi K3 and the observed active identifier set, and uses published token prices rather than relative bands as plan entitlements. The README conflict is resolved in favor of the current generated catalog and sourced guidance. The historical retirement-date assertions remain in Git history; they are not promoted to independently verified current facts. Both PR histories are preserved without reverting the generated documentation or older pricing corrections.
+PR #10's commit `f6835c2` corrected Gemma's relative usage band, added Kimi K3, removed older MiniMax and Kimi cloud recommendations, and reported July 31 retirement dates. The October modernization incorporated both histories and resolved the README overlap using the October listing and published token prices. Ollama's public lifecycle page now confirms the July 31 dates for `minimax-m2.5` and `kimi-k2.5`.

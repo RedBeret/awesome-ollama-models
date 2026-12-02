@@ -6,7 +6,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Validate catalog](https://github.com/RedBeret/awesome-ollama-models/actions/workflows/validate.yml/badge.svg?branch=init-project)](https://github.com/RedBeret/awesome-ollama-models/actions/workflows/validate.yml)
 
-**Research snapshot: October 14, 2026.** Covers all 18 direct cloud identifiers observed that day and two additional local examples. This is a point-in-time reference, not an exhaustive local library or an availability guarantee. [Full catalog and model prices](MODEL_CATALOG.md) · [Audit and source conflicts](AUDIT.md) · [Contributing](CONTRIBUTING.md) · [Lifecycle policy](docs/LIFECYCLE.md).
+**December 1, 2026 snapshot.** The comparison covers all 25 identifiers in Ollama’s public cloud listing that day, plus three local-only examples. This is a point-in-time reference, not an exhaustive local library or an availability guarantee. [Full catalog and model prices](MODEL_CATALOG.md) · [Audit and source conflicts](AUDIT.md) · [Contributing](CONTRIBUTING.md) · [Lifecycle policy](docs/LIFECYCLE.md).
 
 ## Contents
 
@@ -49,29 +49,32 @@ Ollama says cloud prompts/responses are not used for training; see its [data-han
 
 ## Free versus paid
 
-The live [Ollama pricing page](https://ollama.com/pricing), checked October 14, 2026, advertises token-priced usage credits:
+Running downloaded models on your hardware incurs no Ollama usage charge. Cloud requests use token-priced credits. Ollama lists the following plans as of December 1, 2026. [Official pricing](https://ollama.com/pricing)
 
 | Plan | Subscription | Included monthly usage | Concurrent requests |
 |---|---:|---|---:|
-| Free | $0 | Starter credits; amount not publicly specified | 1 |
+| Pay as you go | $0 | Pay per token | 3 |
 | Pro | $20/month or $200/year | $60 in credits | 3 |
 | Max | $100/month | $300 in credits | 10 |
 | Team (early access) | From $500/month | $1,000 shared credits | 10 |
 
-Free starter usage applies to a smaller starter set; purchased credits unlock all models. Included credits reset monthly and do not roll over. The page says switching from an existing Pro/Max plan removes the old session/weekly limits; existing subscribers should check their account terms. Queuing is bounded. We do not infer entitlement from a model's relative usage band. Enterprise is custom-priced.
+Subscription credits reset on the monthly billing anniversary. Unused included credits expire at reset. Ollama draws on purchased credits after included credits run out. Enterprise pricing is available by request.
 
 Charges depend on input, cached-input and output tokens. Consult [the generated price table](MODEL_CATALOG.md#published-cloud-prices) and current billing page before spending. Off-peak DeepSeek rates are documented per entry. Local weights do not consume cloud credits.
 
 ## Current models
 
-This block is generated from [`data/models.json`](data/models.json). Context labels describe the published tag, not a tested effective limit. See [source disagreements](AUDIT.md#source-disagreements) before planning large requests. Unknown local availability is shown explicitly. Public listing presence does not prove access for every account.
+This block is generated from [`data/models.json`](data/models.json). Context labels describe the published tag, not a tested effective limit. See [source disagreements](AUDIT.md#source-disagreements) before planning large requests. Unknown local availability is shown explicitly. Account access can vary. Clef uses the decision endpoint `/v1/systemone`. Its cloud tag supports 64K context and its local tag supports 256K. [Clef model page](https://ollama.com/library/clef)
 
 <!-- BEGIN GENERATED CATALOG -->
 
 | Model / direct Cloud API ID | CLI cloud tag | Verified local tag | Context label | Input | Tools / thinking |
 |---|---|---|---|---|---|
+| `beam` | `beam:cloud` | Not verified | 1M | text | Yes / Yes |
+| `clef:27b` | `clef:27b-cloud` | `clef:27b` | 64K | text, image | No / No |
 | `deepseek-v4-pro:0813` | `deepseek-v4-pro:0813-cloud` | Not verified | 1M | text | Yes / Yes |
 | `deepseek-v4.1-flash` | `deepseek-v4.1-flash:cloud` | Not verified | 1M | text, image | Yes / Yes |
+| `deepseek-v4.1-flash:1017` | `deepseek-v4.1-flash:1017-cloud` | Not verified | 1M | text, image | Yes / Yes |
 | `gemma4:31b` | `gemma4:31b-cloud` | `gemma4:31b` | 256K | text, image | Yes / Yes |
 | Gemma 4 E2B (local only) | Not verified | `gemma4:e2b` | 128K | text, image | Yes / Yes |
 | `glm-5.2` | `glm-5.2:cloud` | Not verified | 976K | text | Yes / Yes |
@@ -79,14 +82,19 @@ This block is generated from [`data/models.json`](data/models.json). Context lab
 | `glm-5.3-flash` | `glm-5.3-flash:cloud` | Not verified | 1M | text, image | Yes / Yes |
 | `gpt-oss:120b` | `gpt-oss:120b-cloud` | `gpt-oss:120b` | 128K | text | Yes / Yes |
 | `gpt-oss:20b` | `gpt-oss:20b-cloud` | `gpt-oss:20b` | 128K | text | Yes / Yes |
+| `hy4` | `hy4:cloud` | Not verified | 1M | text, image | Yes / Yes |
+| `inkling-2-small` | `inkling-2-small:cloud` | Not verified | 1M | text, image | Yes / Yes |
 | `kimi-k2.6` | `kimi-k2.6:cloud` | Not verified | 256K | text, image | Yes / Yes |
 | `kimi-k2.7-code` | `kimi-k2.7-code:cloud` | Not verified | 256K | text, image | Yes / Yes |
 | `kimi-k3` | `kimi-k3:cloud` | Not verified | 1M | text, image | Yes / Yes |
-| `minimax-m2.7` | `minimax-m2.7:cloud` | Not verified | 200K | text | Yes / Yes |
+| `kimi-k3.1-pro` | `kimi-k3.1-pro:cloud` | Not verified | 1M | text, image | Yes / Yes |
+| `mimo-v2.6-flash` | `mimo-v2.6-flash:cloud` | Not verified | 1M | text, image | Yes / Yes |
+| `mimo-v2.6-pro` | `mimo-v2.6-pro:cloud` | Not verified | 1M | text, image | Yes / Yes |
 | `minimax-m3` | `minimax-m3:cloud` | Not verified | 512K | text, image | Yes / Yes |
-| `mistral-large-3:675b` | `mistral-large-3:675b-cloud` | Not verified | 256K | text, image | Yes / No |
+| `minimax-m3.1-flash` | `minimax-m3.1-flash:cloud` | Not verified | 976K | text, image | Yes / Yes |
 | `mistral-large-4` | `mistral-large-4:cloud` | Not verified | 1M | text, image | Yes / Yes |
-| `nemotron-3-nano:30b` | `nemotron-3-nano:30b-cloud` | `nemotron-3-nano:30b` | 1M | text | Yes / Yes |
+| `muse-spark-open` | `muse-spark-open:cloud` | Not verified | 1M | text, image | Yes / Yes |
+| Nemotron 3 Nano 30B (local only) | Not verified | `nemotron-3-nano:30b` | 1M | text | Yes / Yes |
 | `nemotron-3-super` | `nemotron-3-super:cloud` | `nemotron-3-super:120b` | 256K | text | Yes / Yes |
 | `nemotron-3-ultra` | `nemotron-3-ultra:cloud` | Not verified | 256K | text | Yes / Yes |
 | Qwen 3.5 9B (local only) | Not verified | `qwen3.5:9b` | 256K | text, image | Yes / Yes |
@@ -100,7 +108,7 @@ This block is generated from [`data/models.json`](data/models.json). Context lab
 | Task | Starting points | Selection advice |
 |---|---|---|
 | Everyday chat | Gemma 4 E2B locally; Gemma 4 31B cloud | Start small; use cloud when local hardware is insufficient |
-| Coding assistance | GPT-OSS 20B; MiniMax M2.7 | Test against your unit tests and repository conventions |
+| Coding assistance | GPT-OSS 20B; MiniMax M3.1 Flash | Test against your unit tests and repository conventions |
 | Complex software engineering | GLM 5.3; Kimi K2.7 Code | Evaluate multi-file fixes and long-running behavior |
 | Agentic tool use | Nemotron 3 Super/Ultra | Bound tool calls, permissions, spending and elapsed time |
 | Repository analysis | GLM 5.3; Kimi K3 | Retrieve relevant files before relying on a large context window |
@@ -108,7 +116,7 @@ This block is generated from [`data/models.json`](data/models.json). Context lab
 | Reasoning | GPT-OSS 120B; DeepSeek V4 Pro 0813 | Verify answers independently; reasoning modes affect cost/latency |
 | Image analysis | Gemma 4 31B; MiniMax M3 | Test image resolution and document parsing quality |
 | Structured outputs | Local GPT-OSS 20B | Official docs say cloud structured outputs are unsupported; validate local JSON against your schema |
-| Low-cost automation | Nemotron 3 Nano 30B; GPT-OSS 20B | Compare input/output mix using current prices; no free-access assumption |
+| Low-cost automation | Local Nemotron 3 Nano 30B; cloud GPT-OSS 20B | Compare input/output mix using current prices; no free-access assumption |
 | Local/offline use | Gemma 4 E2B; Qwen 3.5 9B | Download first; verify hardware and disable cloud if required |
 
 Structured-output limitation: [official documentation](https://docs.ollama.com/capabilities/structured-outputs). Recommendations are maintained prose; regeneration changes only the marked comparison block.
